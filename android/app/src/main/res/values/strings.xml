@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Laiba AI</string>
+    <string name="title_activity_main">Laiba AI</string>
+    <string name="package_name">com.laiba.ai</string>
+    <string name="custom_url_scheme">com.laiba.ai</string>
+</resources>

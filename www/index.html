@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>Laiba AI</title></head>
+<body data-theme="midnight">
+<header class="top">
+  <button class="ic" id="menuBtn">☰</button><h1>Laiba</h1>
+  <div><button class="ic" id="bellBtn">🔔</button><button class="ic" id="setBtn">⚙️</button></div>
+</header>
+<main>
+<section class="view active" id="v-home">
+  <div class="greet"><div><h2 id="greet">Good afternoon</h2><p id="status">Sun rahi hai...</p></div><span class="pill glow" id="energy">⚡ 100</span></div>
+  <div class="stage">
+    <svg id="avatar" viewBox="0 0 200 300" aria-label="Laiba avatar">
+      <g class="body">
+        <path d="M60 300 L65 190 Q100 170 135 190 L140 300Z" class="outfit"/>
+        <path d="M82 190 Q100 215 118 190" class="outfit2"/>
+        <text x="100" y="250" text-anchor="middle" class="lbl" id="outfitText">LAIBA</text>
+        <rect x="90" y="165" width="20" height="28" rx="8" fill="#f3c9a8"/>
+        <path d="M45 150 Q45 40 100 38 Q155 40 155 150 L150 215 Q100 195 50 215Z" class="hair"/>
+        <ellipse cx="100" cy="110" rx="42" ry="50" fill="#f6d3b5"/>
+        <path d="M58 100 Q70 50 100 55 Q130 50 142 100 Q120 72 100 78 Q80 72 58 100Z" class="hair"/>
+        <g id="eyes"><ellipse cx="82" cy="115" rx="7" ry="9" fill="#2b2f6b" class="eye"/><ellipse cx="118" cy="115" rx="7" ry="9" fill="#2b2f6b" class="eye"/>
+          <circle cx="84" cy="112" r="2.5" fill="#fff"/><circle cx="120" cy="112" r="2.5" fill="#fff"/></g>
+        <ellipse cx="72" cy="134" rx="8" ry="4" fill="#ff8fa8" opacity=".5"/><ellipse cx="128" cy="134" rx="8" ry="4" fill="#ff8fa8" opacity=".5"/>
+        <ellipse id="mouth" cx="100" cy="140" rx="7" ry="2.5" fill="#c2415d"/>
+      </g>
+    </svg>
+  </div>
+  <div class="row">
+    <button class="pill" data-go="music">🎵 Gaane</button>
+    <button class="pill" data-go="code">📚 Padhai</button>
+    <button class="pill" data-go="journal">✍️ Journal</button>
+  </div>
+  <div class="cards">
+    <div class="card"><small>Mausam</small><b id="wx">--°C</b></div>
+    <div class="card"><small>Aaj</small><b id="today">--</b></div>
+    <div class="card"><small>Mood</small><b id="moodTxt">Pyaar... Sab badhiya</b></div>
+  </div>
+</section>
+<section class="view" id="v-chat"><div id="chatLog"></div></section>
+<section class="view" id="v-design">
+  <h3>Design &amp; Naksha</h3>
+  <textarea id="dIn" placeholder="e.g. 30x40 ghar ka naksha, 3 bedroom, 1 kitchen"></textarea>
+  <div class="row"><button class="btn" id="dPlan">Naksha banao</button><button class="btn alt" id="dInt">Interior/Exterior</button></div>
+  <div id="dOut" class="out"></div>
+</section>
+<section class="view" id="v-memory">
+  <h3>Yaadein</h3>
+  <div id="memList" class="out"></div>
+  <h3>Journal</h3>
+  <textarea id="jIn" placeholder="Aaj kya hua?"></textarea>
+  <button class="btn" id="jSave">Save entry</button>
+  <div id="jList" class="out"></div>
+</section>
+<section class="view" id="v-creator">
+  <h3>Creator &amp; Monetization Studio</h3>
+  <select id="cPlat"><option>YouTube</option><option>Instagram</option><option>Facebook</option></select>
+  <input id="cTopic" placeholder="Topic / niche (e.g. coding tips)">
+  <button class="btn" id="cGen">Idea + script banao</button>
+  <h3>Pending Approval</h3><div id="queue"></div>
+  <h3>Monetization checklist</h3>
+  <ul class="out" id="monet"><li>YouTube: 1000 subscribers + 4000 watch hours</li><li>Instagram/Facebook: consistent Reels + 1000 followers</li><li>SEO: title keywords, 5 tags, strong first 15 seconds</li></ul>
+</section>
+</main>
+<aside id="drawer"><button data-go="creator">🎬 Creator Studio</button><button data-go="code">💻 Code Mode</button><button data-go="music">🎵 Gaane</button><button data-go="journal">✍️ Journal</button><button id="setBtn2">⚙️ Settings</button></aside>
+<div class="inbar glass"><button class="ic" id="attach">📎</button><input id="txt" placeholder="Laiba se kuch bhi poochho..."><button class="ic" id="send">➤</button><input type="file" id="file" hidden></div>
+<nav class="glass">
+  <button data-view="home">🏠<small>Home</small></button><button data-view="design">📐<small>Design</small></button>
+  <button id="mic" class="mic">🎤</button>
+  <button data-view="memory">💭<small>Yaadein</small></button><button data-view="chat">💬<small>Chat</small></button>
+</nav>
+<div class="modal" id="codeModal"><div class="sheet"><div class="row"><b>Code</b><button class="btn" id="copyCode">Copy Code</button><button class="btn alt" data-close>✕</button></div><pre><code id="codeBox"></code></pre></div></div>
+<div class="modal" id="setModal"><div class="sheet">
+  <div class="row"><b>Settings</b><button class="btn alt" data-close>✕</button></div>
+  <label>Tumhara naam<input id="sName"></label>
+  <label>Gemini API Key<input id="sKey" type="password" placeholder="AIza..."></label>
+  <label>Model<select id="sModel"><option>gemini-2.5-flash</option><option>gemini-2.5-pro</option></select></label>
+  <label>Theme<select id="sTheme"><option value="midnight">Midnight Blue</option><option value="rose">Romantic Rose Dark</option><option value="cyber">Cyber Neon</option><option value="emerald">Emerald Dark</option></select></label>
+  <label>Kapde (Outfit)<select id="sOutfit"><option value="hoodie">Black Hoodie</option><option value="casual">Casual Dress</option><option value="trad">Traditional</option><option value="party">Party Wear</option></select></label>
+  <button class="btn" id="sSave">Save</button>
+</div></div>
+<script src="app.js"></script></body></html>
